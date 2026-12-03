@@ -15,7 +15,7 @@
 ## Contents
 
 1. [2026-11-08: ### What did you work on?](#2026-11-08-what-did-you-work-on)
-2. [2026-12-02: Spent around 2 hours today finishing the LOAD, STORE, and reset logic for my 32-bit CPU core (nex32_core) in Digital (attached timelapse). Ran into some annoying clock-edge timing issues in the testbe](#2026-12-02-spent-around-2-hours-today-finishing-the-load-sto)
+2. [2026-12-02: Spent around 2 hours today finishing the load, store, and reset logic for my 32-bit CPU core in Digital (attached timelapse). Ran into some annoying clock-edge timing issues in the testbench where mem](#2026-12-02-spent-around-2-hours-today-finishing-the-load-sto)
 
 ## Design
 
@@ -95,11 +95,11 @@ Here are the main resources and video tutorials I studied throughout the week:
 
 ## Build
 
-### 2026-12-02: Spent around 2 hours today finishing the LOAD, STORE, and reset logic for my 32-bit CPU core (nex32_core) in Digital (attached timelapse). Ran into some annoying clock-edge timing issues in the testbe
+### 2026-12-02: Spent around 2 hours today finishing the load, store, and reset logic for my 32-bit CPU core in Digital (attached timelapse). Ran into some annoying clock-edge timing issues in the testbench where mem
 
 **2.98h**
 
-Spent around 2 hours today finishing the LOAD, STORE, and reset logic for my 32-bit CPU core (nex32_core) in Digital (attached timelapse). Ran into some annoying clock-edge timing issues in the testbench where mem_rdata got overwritten right before the rising edge, plus a bit-alignment bug in the instruction splitter, which took a while to debug. After fixing the CTRL_ROM values (0x44 for LOAD, 0x28 for STORE) and adjusting the test cycles, all tests finally passed green and I exported the core to nex32_core.v so it's ready for top.v.
+Spent around 2 hours today finishing the load, store, and reset logic for my 32-bit CPU core in Digital (attached timelapse). Ran into some annoying clock-edge timing issues in the testbench where mem_rdata got overwritten right before the rising edge, plus a bit-alignment bug in the instruction splitter, which took a while to debug (1 hour of the timelapse). After fixing the ROM valuesand adjusting the test cycles, all tests finally passed green and I exported the core to nex32_core.v so it's ready for top.v.
 
 Also put in about 1 hour of reading and watching tutorials to wrap my head around single-cycle memory timing, ROM control words, and Digital's Verilog export:
 
