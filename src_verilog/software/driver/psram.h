@@ -1,7 +1,7 @@
 #ifndef PSRAM_H
 #define PSRAM_H
 
-#include <stdint.h>
+#include "../stdint.h"
 
 #define PSRAM_BASE 0x80000000
 #define PSRAM_SIZE (8 * 1024 * 1024)

@@ -1,7 +1,7 @@
 #ifndef SOUND_DRV_H
 #define SOUND_DRV_H
 
-#include <stdint.h>
+#include "../stdint.h"
 
 #define MMIO_SND_FREQ (*((volatile uint32_t *)0x40000010))
 #define MMIO_SND_CTRL (*((volatile uint32_t *)0x40000014))

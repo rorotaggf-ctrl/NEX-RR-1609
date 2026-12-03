@@ -1,7 +1,7 @@
 #ifndef SYS_H
 #define SYS_H
 
-#include <stdint.h>
+#include "../stdint.h"
 
 #define REG_LEDS    (*(volatile uint32_t *)0x80000000)
 #define REG_CORE_ID (*(volatile uint32_t *)0x80000010)

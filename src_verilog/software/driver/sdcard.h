@@ -1,7 +1,7 @@
 #ifndef SDCARD_H
 #define SDCARD_H
 
-#include <stdint.h>
+#include "../stdint.h"
 
 #define MMIO_SD_DATA (*((volatile uint32_t *)0x40000020))
 #define MMIO_SD_STATUS (*((volatile uint32_t *)0x40000024))
