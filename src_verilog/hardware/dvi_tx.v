@@ -97,8 +97,10 @@ module dvi_tx (
     OSER10 ser_inst_r (.Q(ser_r),   .D0(tmds_r[0]), .D1(tmds_r[1]), .D2(tmds_r[2]), .D3(tmds_r[3]), .D4(tmds_r[4]), .D5(tmds_r[5]), .D6(tmds_r[6]), .D7(tmds_r[7]), .D8(tmds_r[8]), .D9(tmds_r[9]), .PCLK(pixel_clk), .FCLK(serial_clk), .RESET(rst));
     OSER10 ser_inst_c (.Q(ser_clk), .D0(1'b1),      .D1(1'b1),      .D2(1'b1),      .D3(1'b1),      .D4(1'b1),      .D5(1'b0),      .D6(1'b0),      .D7(1'b0),      .D8(1'b0),      .D9(1'b0),      .PCLK(pixel_clk), .FCLK(serial_clk), .RESET(rst));
 
-    ELVDS_OBUF obuf_b (.I(ser_b),   .O(tmds_d_p[0]), .OB(tmds_d_n[0]));
-    ELVDS_OBUF obuf_g (.I(ser_g),   .O(tmds_d_p[1]), .OB(tmds_d_n[1]));
-    ELVDS_OBUF obuf_r (.I(ser_r),   .O(tmds_d_p[2]), .OB(tmds_d_n[2]));
-    ELVDS_OBUF obuf_c (.I(ser_clk), .O(tmds_clk_p),  .OB(tmds_clk_n));
+            TLVDS_OBUF obuf_b (.I(ser_b),   .O(tmds_d_p[0]), .OB(tmds_d_n[0]));
+    TLVDS_OBUF obuf_g (.I(ser_g),   .O(tmds_d_p[1]), .OB(tmds_d_n[1]));
+    TLVDS_OBUF obuf_r (.I(ser_r),   .O(tmds_d_p[2]), .OB(tmds_d_n[2]));
+    TLVDS_OBUF obuf_c (.I(ser_clk), .O(tmds_clk_p),  .OB(tmds_clk_n));
 endmodule
+
+

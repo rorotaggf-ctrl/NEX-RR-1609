@@ -1,15 +1,16 @@
 module firmware_rom (
-    input  wire [9:0]  addr,
+    input  wire        clk,
+    input  wire [10:0] addr,
     output reg  [31:0] data
 );
-    reg [31:0] mem [0:1023];
+    (* rom_style = "block" *) reg [31:0] mem [0:2047];
 
     initial begin
         $readmemh("rom_init.hex", mem);
     end
 
-    always @(*) begin
-        data = mem[addr];
+    always @(posedge clk) begin
+        data <= mem[addr];
     end
 endmodule
 
@@ -65,7 +66,6 @@ module top (
         .FDLY(4'b0)
     );
 
-    // 27 MHz * 5 = 135 MHz fuer 10:1 TMDS-Serialisierung
     rPLL #(
         .FCLKIN("27"),
         .IDIV_SEL(0),
@@ -177,7 +177,7 @@ module top (
     genvar c;
     generate
     for (c = 0; c < 6; c = c + 1) begin : CORES
-        wire [9:0]  c_instr_addr;
+        wire [9:0] c_instr_addr;
         wire [31:0] c_rv_instr;
         wire [31:0] c_nex_instr;
 
@@ -188,7 +188,8 @@ module top (
         wire        c_psram_we;
 
         firmware_rom u_rom (
-            .addr (c_instr_addr),
+            .clk  (clk_cpu),
+            .addr ({1'b0, c_instr_addr}),
             .data (c_rv_instr)
         );
 
@@ -229,6 +230,13 @@ module top (
         assign core_req[c]                   = c_psram_we | (|c_mem_addr);
     end
     endgenerate
+
+    
+    
+    
+    
+    
+    
 
     sound_core u_sound (
         .CLK       (clk_cpu),
