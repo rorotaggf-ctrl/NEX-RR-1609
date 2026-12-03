@@ -157,33 +157,6 @@
       <pos x="640" y="220"/>
     </visualElement>
     <visualElement>
-      <elementName>ROM</elementName>
-      <elementAttributes>
-        <entry>
-          <string>Label</string>
-          <string>PROG_ROM</string>
-        </entry>
-        <entry>
-          <string>AddrBits</string>
-          <int>10</int>
-        </entry>
-        <entry>
-          <string>Bits</string>
-          <int>32</int>
-        </entry>
-        <entry>
-          <string>Data</string>
-          <data>a00104,500204,21303,3006,407,4006</data>
-        </entry>
-      </elementAttributes>
-      <pos x="740" y="240"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Const</elementName>
-      <elementAttributes/>
-      <pos x="700" y="280"/>
-    </visualElement>
-    <visualElement>
       <elementName>Splitter</elementName>
       <elementAttributes>
         <entry>
@@ -201,12 +174,12 @@
       <elementName>RegisterFile</elementName>
       <elementAttributes>
         <entry>
-          <string>Label</string>
-          <string>REGS</string>
-        </entry>
-        <entry>
           <string>AddrBits</string>
           <int>4</int>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>REGS</string>
         </entry>
         <entry>
           <string>Bits</string>
@@ -303,12 +276,12 @@
       <elementName>Multiplexer</elementName>
       <elementAttributes>
         <entry>
-          <string>Bits</string>
-          <int>32</int>
-        </entry>
-        <entry>
           <string>Selector Bits</string>
           <int>2</int>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>32</int>
         </entry>
       </elementAttributes>
       <pos x="1540" y="300"/>
@@ -317,12 +290,12 @@
       <elementName>ROM</elementName>
       <elementAttributes>
         <entry>
-          <string>Label</string>
-          <string>CTRL_ROM</string>
-        </entry>
-        <entry>
           <string>AddrBits</string>
           <int>8</int>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>CTRL_ROM</string>
         </entry>
         <entry>
           <string>Bits</string>
@@ -401,6 +374,34 @@
         </entry>
       </elementAttributes>
       <pos x="1400" y="220"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>instr_addr</string>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>10</int>
+        </entry>
+      </elementAttributes>
+      <pos x="740" y="240"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>instr_data</string>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>32</int>
+        </entry>
+      </elementAttributes>
+      <pos x="740" y="280"/>
     </visualElement>
   </visualElements>
   <wires>
@@ -585,10 +586,6 @@
       <p2 x="640" y="20"/>
     </wire>
     <wire>
-      <p1 x="700" y="280"/>
-      <p2 x="740" y="280"/>
-    </wire>
-    <wire>
       <p1 x="440" y="280"/>
       <p2 x="480" y="280"/>
     </wire>
@@ -611,6 +608,10 @@
     <wire>
       <p1 x="1380" y="280"/>
       <p2 x="1420" y="280"/>
+    </wire>
+    <wire>
+      <p1 x="740" y="280"/>
+      <p2 x="800" y="280"/>
     </wire>
     <wire>
       <p1 x="1280" y="600"/>
@@ -1019,6 +1020,10 @@
     <wire>
       <p1 x="860" y="240"/>
       <p2 x="860" y="360"/>
+    </wire>
+    <wire>
+      <p1 x="800" y="260"/>
+      <p2 x="800" y="280"/>
     </wire>
     <wire>
       <p1 x="1060" y="200"/>
